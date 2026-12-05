@@ -13,6 +13,9 @@ int buf_ptr = 0;
 whitespace          [\t\n\r ]
 printable           [\x20-\x7E\t\n\r]
 
+escape              \\([\\\"nrt0]|x(09|0[aA]|0[dD]|[2-6][0-9a-fA-F]|7[0-9a-eA-E]))
+str_char            [\x20-\x21\x23-\x5B\x5D-\x7E\t]
+
 %x STRING_MODE
 
 %%
@@ -38,9 +41,28 @@ printable           [\x20-\x7E\t\n\r]
 ")"                         return RPAREN;
 "{"                         return LBRACE;
 "}"                         return RBRACE;
-"=="|"!="|"<"|">"|"<="|">=" return RELOP;
+
+"["                         return LBRACKET;//start added
+"]"                         return RBRACKET;
+
+"=="                        return EQ;
+"!="                        return NE;
+"<"                         return LT;
+">"                         return GT;
+"<="                        return LE;
+">="                        return GE;//end added
+
 "="                         return ASSIGN;
-"+"|"-"|"*"|"/"             return BINOP;
+
+"+"                         return ADD;//start added 2
+"-"                         return SUB;
+"*"                         return MUL;
+"/"                         return DIV;
+
+\"({str_char}|{escape})*\"  return STRING;
+\"                          output::errorLex(yylineno);//end added 2
+
+
 # CHANGE BINOP TO: ADD, SUB, MUL, DIV TOKENS
 \/\/[^\r\n]*                {}
 [a-zA-Z][a-zA-Z0-9]*        return ID;
