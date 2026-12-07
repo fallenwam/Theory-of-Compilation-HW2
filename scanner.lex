@@ -2,16 +2,13 @@
 #include "tokens.hpp"
 #include "output.hpp"
 
-//char string_buf[1025];
-char string_buf[4097];
-int buf_ptr = 0;
+char string_buf[1025];
 %}
 
 %option yylineno
 %option noyywrap
 
 whitespace          [\t\n\r ]
-printable           [\x20-\x7E\t\n\r]
 
 escape              \\([\\\"nrt0]|x(09|0[aA]|0[dD]|[2-6][0-9a-fA-F]|7[0-9a-eA-E]))
 str_char            [\x20-\x21\x23-\x5B\x5D-\x7E\t]
@@ -40,8 +37,8 @@ str_char            [\x20-\x21\x23-\x5B\x5D-\x7E\t]
 "{"                         return LBRACE;
 "}"                         return RBRACE;
 
-"["                         return LBRACKET;//start added
-"]"                         return RBRACKET;
+"["                         return LBRACK;//start added
+"]"                         return RBRACK;
 
 "=="                        return EQ;
 "!="                        return NE;
@@ -62,9 +59,9 @@ str_char            [\x20-\x21\x23-\x5B\x5D-\x7E\t]
 0|[1-9][0-9]*               return NUM;
 (0|[1-9][0-9]*)b            return NUM_B;
 
-\"({str_char}|{escape})*\"  return STRING;//start added 3
+\"({str_char}|{escape})*\"  return STRING;//start added 3 - why is the regex different?
 
-\"                          output::errorLex(yylineno);
+ \"                          output::errorLex(yylineno); //what is this?
 {whitespace}+               {}
 
 .                           output::errorLex(yylineno);//end added 3

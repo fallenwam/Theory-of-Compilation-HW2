@@ -34,68 +34,89 @@ extern int yylineno;
 // side of the first rule. '#' starts a comment.
 
 const char *const LANGUAGE_GRAMMAR = R"GRAMMAR(
-𝑃𝑟𝑜𝑔𝑟𝑎𝑚 -> 𝐹𝑢𝑛𝑐𝑠
-𝐹𝑢𝑛𝑐𝑠 ->
-𝐹𝑢𝑛𝑐𝑠 -> 𝐹𝑢𝑛𝑐𝐷𝑒𝑐𝑙 𝐹𝑢𝑛𝑐𝑠
-𝐹𝑢𝑛𝑐𝐷𝑒𝑐𝑙 -> 𝑅𝑒𝑡𝑇𝑦𝑝𝑒 𝐼𝐷 𝐿𝑃𝐴𝑅𝐸𝑁 𝐹𝑜𝑟𝑚𝑎𝑙𝑠 𝑅𝑃𝐴𝑅𝐸𝑁 𝐿𝐵𝑅𝐴𝐶𝐸 𝑆𝑡𝑎𝑡𝑒𝑚𝑒𝑛𝑡𝑠 𝑅𝐵𝑅𝐴𝐶𝐸
-𝑅𝑒𝑡𝑇𝑦𝑝𝑒 -> 𝑇𝑦𝑝𝑒
-𝑅𝑒𝑡𝑇𝑦𝑝𝑒 -> 𝑉𝑂𝐼𝐷
-𝐹𝑜𝑟𝑚𝑎𝑙𝑠 ->
-𝐹𝑜𝑟𝑚𝑎𝑙𝑠 -> 𝐹𝑜𝑟𝑚𝑎𝑙𝑠𝐿𝑖𝑠𝑡
-𝐹𝑜𝑟𝑚𝑎𝑙𝑠𝐿𝑖𝑠𝑡 -> 𝐹𝑜𝑟𝑚𝑎𝑙𝐷𝑒𝑐𝑙
-𝐹𝑜𝑟𝑚𝑎𝑙𝑠𝐿𝑖𝑠𝑡 -> 𝐹𝑜𝑟𝑚𝑎𝑙𝐷𝑒𝑐𝑙 𝐶𝑂𝑀𝑀𝐴 𝐹𝑜𝑟𝑚𝑎𝑙𝑠𝐿𝑖𝑠𝑡
-𝐹𝑜𝑟𝑚𝑎𝑙𝐷𝑒𝑐𝑙 -> 𝑇𝑦𝑝𝑒 𝐼𝐷
-𝑆𝑡𝑎𝑡𝑒𝑚𝑒𝑛𝑡𝑠 -> 𝑆𝑡𝑎𝑡𝑒𝑚𝑒𝑛𝑡
-𝑆𝑡𝑎𝑡𝑒𝑚𝑒𝑛𝑡𝑠 -> 𝑆𝑡𝑎𝑡𝑒𝑚𝑒𝑛𝑡𝑠 𝑆𝑡𝑎𝑡𝑒𝑚𝑒𝑛𝑡
+Program -> Funcs
+Funcs ->
+Funcs -> FuncDecl Funcs
+FuncDecl -> RetType 'ID' 'LPAREN' Formals 'RPAREN' 'LBRACE' Statements 'RBRACE'
+RetType -> Type
+RetType -> 'VOID'
+Formals ->
+Formals -> FormalsList
+FormalsList -> FormalDecl
+FormalsList -> FormalDecl 'COMMA' FormalsList
+FormalDecl -> Type 'ID'
+Statements -> Statement
+Statements -> Statements Statement
 Statement -> closed_Statement
 Statement -> open_Statement
-closed_𝑆𝑡𝑎𝑡𝑒𝑚𝑒𝑛𝑡 -> 𝐿𝐵𝑅𝐴𝐶𝐸 𝑆𝑡𝑎𝑡𝑒𝑚𝑒𝑛𝑡𝑠 𝑅𝐵𝑅𝐴𝐶𝐸
-closed_𝑆𝑡𝑎𝑡𝑒𝑚𝑒𝑛𝑡 -> 𝑇𝑦𝑝𝑒 𝐼𝐷 𝑆𝐶
-closed_𝑆𝑡𝑎𝑡𝑒𝑚𝑒𝑛𝑡 -> 𝑇𝑦𝑝𝑒 𝐼𝐷 𝐴𝑆𝑆𝐼𝐺𝑁 𝐸𝑥𝑝 𝑆𝐶
-closed_𝑆𝑡𝑎𝑡𝑒𝑚𝑒𝑛𝑡 -> 𝐼𝐷 𝐴𝑆𝑆𝐼𝐺𝑁 𝐸𝑥𝑝 𝑆𝐶
-closed_𝑆𝑡𝑎𝑡𝑒𝑚𝑒𝑛𝑡 -> 𝐼𝐷 𝐿𝐵𝑅𝐴𝐶𝐾 𝐸𝑥𝑝 𝑅𝐵𝑅𝐴𝐶𝐾 𝐴𝑆𝑆𝐼𝐺𝑁 𝐸𝑥𝑝 𝑆𝐶
-closed_𝑆𝑡𝑎𝑡𝑒𝑚𝑒𝑛𝑡 -> 𝑇𝑦𝑝𝑒 𝐼𝐷 𝐿𝐵𝑅𝐴𝐶𝐾 𝐸𝑥𝑝 𝑅𝐵𝑅𝐴𝐶𝐾 𝑆𝐶
-closed_𝑆𝑡𝑎𝑡𝑒𝑚𝑒𝑛𝑡 -> 𝐶𝑎𝑙𝑙 𝑆𝐶
-closed_𝑆𝑡𝑎𝑡𝑒𝑚𝑒𝑛𝑡 -> 𝑅𝐸𝑇𝑈𝑅𝑁 𝑆𝐶
-closed_𝑆𝑡𝑎𝑡𝑒𝑚𝑒𝑛𝑡 -> 𝑅𝐸𝑇𝑈𝑅𝑁 𝐸𝑥𝑝 𝑆𝐶
-closed_𝑆𝑡𝑎𝑡𝑒𝑚𝑒𝑛𝑡 -> 𝐼𝐹 𝐿𝑃𝐴𝑅𝐸𝑁 𝐸𝑥𝑝 𝑅𝑃𝐴𝑅𝐸𝑁 closed_𝑆𝑡𝑎𝑡𝑒𝑚𝑒𝑛𝑡 ELSE closed_statement
-open_𝑆𝑡𝑎𝑡𝑒𝑚𝑒𝑛𝑡 -> 𝐼𝐹 𝐿𝑃𝐴𝑅𝐸𝑁 𝐸𝑥𝑝 𝑅𝑃𝐴𝑅𝐸𝑁 𝑆𝑡𝑎𝑡𝑒𝑚𝑒𝑛𝑡
-open_𝑆𝑡𝑎𝑡𝑒𝑚𝑒𝑛𝑡 -> 𝐼𝐹 𝐿𝑃𝐴𝑅𝐸𝑁 𝐸𝑥𝑝 𝑅𝑃𝐴𝑅𝐸𝑁 closed_𝑆𝑡𝑎𝑡𝑒𝑚𝑒𝑛𝑡 𝐸𝐿𝑆𝐸 open_𝑆𝑡𝑎𝑡𝑒𝑚𝑒𝑛𝑡
-closed_𝑆𝑡𝑎𝑡𝑒𝑚𝑒𝑛𝑡 -> 𝑊𝐻𝐼𝐿𝐸 𝐿𝑃𝐴𝑅𝐸𝑁 𝐸𝑥𝑝 𝑅𝑃𝐴𝑅𝐸𝑁 𝑆𝑡𝑎𝑡𝑒𝑚𝑒𝑛𝑡
-closed_𝑆𝑡𝑎𝑡𝑒𝑚𝑒𝑛𝑡 -> 𝐵𝑅𝐸𝐴𝐾 𝑆𝐶
-closed_𝑆𝑡𝑎𝑡𝑒𝑚𝑒𝑛𝑡 -> 𝐶𝑂𝑁𝑇𝐼𝑁𝑈𝐸 𝑆𝐶
-𝐶𝑎𝑙𝑙 -> 𝐼𝐷 𝐿𝑃𝐴𝑅𝐸𝑁 𝐸𝑥𝑝𝐿𝑖𝑠𝑡 𝑅𝑃𝐴𝑅𝐸𝑁
-𝐶𝑎𝑙𝑙 -> 𝐼𝐷 𝐿𝑃𝐴𝑅𝐸𝑁 𝑅𝑃𝐴𝑅𝐸𝑁
-𝐸𝑥𝑝𝐿𝑖𝑠𝑡 -> 𝐸𝑥𝑝
-𝐸𝑥𝑝𝐿𝑖𝑠𝑡 -> 𝐸𝑥𝑝 𝐶𝑂𝑀𝑀𝐴 𝐸𝑥𝑝𝐿𝑖𝑠𝑡
-𝑇𝑦𝑝𝑒 -> 𝐼𝑁𝑇
-𝑇𝑦𝑝𝑒 -> 𝐵𝑌𝑇𝐸
-𝑇𝑦𝑝𝑒 -> 𝐵𝑂𝑂𝐿
-𝐸𝑥𝑝 -> 𝐿𝑃𝐴𝑅𝐸𝑁 𝐸𝑥𝑝 𝑅𝑃𝐴𝑅𝐸𝑁
-𝐸𝑥𝑝 -> 𝐼𝐷 𝐿𝐵𝑅𝐴𝐶𝐾 𝐸𝑥𝑝 𝑅𝐵𝑅𝐴𝐶𝐾
+closed_Statement -> 'LBRACE' Statements 'RBRACE'
+closed_Statement -> Type 'ID' 'SC'
+closed_Statement -> Type 'ID' 'ASSIGN' Exp 'SC'
+closed_Statement -> 'ID' 'ASSIGN' Exp 'SC'
+closed_Statement -> 'ID' 'LBRACK' Exp 'RBRACK' 'ASSIGN' Exp 'SC'
+closed_Statement -> Type 'ID' 'LBRACK' Exp 'RBRACK' 'SC'
+closed_Statement -> Call 'SC'
+closed_Statement -> 'RETURN' 'SC'
+closed_Statement -> 'RETURN' Exp 'SC'
+closed_Statement -> 'IF' 'LPAREN' Exp 'RPAREN' closed_Statement 'ELSE' closed_Statement
+open_Statement -> 'IF' 'LPAREN' Exp 'RPAREN' Statement
+open_Statement -> 'IF' 'LPAREN' Exp 'RPAREN' closed_Statement 'ELSE' open_Statement
+closed_Statement -> 'WHILE' 'LPAREN' Exp 'RPAREN' closed_Statement
+open_Statement -> 'WHILE' 'LPAREN' Exp 'RPAREN' open_Statement
+closed_Statement -> 'BREAK' 'SC'
+closed_Statement -> 'CONTINUE' 'SC'
+Call -> 'ID' 'LPAREN' ExpList 'RPAREN'
+Call -> 'ID' 'LPAREN' 'RPAREN'
+ExpList -> Exp
+ExpList -> Exp 'COMMA' ExpList
+Type -> 'INT'
+Type -> 'BYTE'
+Type -> 'BOOL'
 
-Exp -> Term
-Term -> Factor
-𝐸𝑥𝑝 -> 𝐸𝑥𝑝 BINOP1 Term
-𝐸𝑥𝑝 -> 𝐸𝑥𝑝 BINOP2 Term
-BINOP1 -> MUL | DIV #CHECK THIS PLS
-BINOP2 -> ADD | SUB
-𝐸𝑥𝑝 -> 𝑁𝑈𝑀
+# OR has lower precedence than AND
+Exp -> Exp 'OR' AndExp
+Exp -> AndExp
 
-# check in piazza about whether num_b can also be used in binop
+# AND has lower precedence than Relops
+AndExp -> AndExp 'AND' Relop2
+AndExp -> Relop2
 
-𝐸𝑥𝑝 -> 𝐼𝐷
-𝐸𝑥𝑝 -> 𝐶𝑎𝑙𝑙
-𝐸𝑥𝑝 -> 𝑁𝑈𝑀_𝐵
-𝐸𝑥𝑝 -> 𝑆𝑇𝑅𝐼𝑁𝐺
-𝐸𝑥𝑝 -> 𝑇𝑅𝑈𝐸
-𝐸𝑥𝑝 -> 𝐹𝐴𝐿𝑆𝐸
-𝐸𝑥𝑝 -> 𝑁𝑂𝑇 𝐸𝑥𝑝
-𝐸𝑥𝑝 -> 𝐸𝑥𝑝 𝐴𝑁𝐷 𝐸𝑥𝑝
-𝐸𝑥𝑝 -> 𝐸𝑥𝑝 𝑂𝑅 𝐸𝑥𝑝
-𝐸𝑥𝑝 -> 𝐸𝑥𝑝 𝑅𝐸𝐿𝑂𝑃 𝐸𝑥𝑝
-𝐸𝑥𝑝 -> 𝐿𝑃𝐴𝑅𝐸𝑁 𝑇𝑦𝑝𝑒 𝑅𝑃𝐴𝑅𝐸 Exp
+# EQ\NE (Relop2) have lower precedence than LT\GT\LE\GE (Relop1)
+Relop2 -> Relop2 'EQ' Relop1
+Relop2 -> Relop2 'NE' Relop1
+Relop2 -> Relop1
 
+# Relops have lower precedence than Binops
+Relop1 -> Relop1 'LT' Binop2
+Relop1 -> Relop1 'GT' Binop2
+Relop1 -> Relop1 'LE' Binop2
+Relop1 -> Relop1 'GE' Binop2
+Relop1 -> Binop2
+
+# ADD\SUB (Binop2) have lower precedence than MUL\DIV (Binop1)
+Binop2 -> Binop2 'ADD' Binop1
+Binop2 -> Binop2 'SUB' Binop1
+Binop2 -> Binop1
+
+# Binops have lower precedence than NOT Unop
+Binop1 -> Binop1 'MUL' Factor
+Binop1 -> Binop1 'DIV' Factor
+Binop1 -> Unop
+
+# Unops are NOT and type casting. Unops have lower precedence than parenthesis
+Unop -> 'NOT' Unop
+Unop -> 'LPAREN' Type 'RPAREN' Unop
+Unop -> Factor
+
+Factor -> 'LPAREN' Exp 'RPAREN'
+Factor -> 'ID' 'LBRACK' Exp 'RBRACK'
+Factor -> 'ID'
+Factor -> Call
+Factor -> 'NUM'
+Factor -> 'NUM_B'
+Factor -> 'STRING'
+Factor -> 'TRUE'
+Factor -> 'FALSE'
 )GRAMMAR";
 
 // ===========================================================================
