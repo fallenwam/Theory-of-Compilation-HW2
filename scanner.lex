@@ -36,7 +36,7 @@ str_char            [\x20-\x21\x23-\x5B\x5D-\x7E\t]
 "{"                         return LBRACE;
 "}"                         return RBRACE;
 
-/* start added */
+    /* start added */
 "["                         return LBRACK;
 "]"                         return RBRACK;
 
@@ -46,16 +46,16 @@ str_char            [\x20-\x21\x23-\x5B\x5D-\x7E\t]
 ">"                         return GT;
 "<="                        return LE;
 ">="                        return GE;
-/* end added */
+    /* end added */
 
 "="                         return ASSIGN;
 
-/* start added 2 */
+    /* start added 2 */
 "+"                         return ADD;
 "-"                         return SUB;
 "*"                         return MUL;
 "/"                         return DIV;
-/* end added 2 */
+    /* end added 2 */
 
 
 \/\/[^\r\n]*                {}
@@ -63,13 +63,13 @@ str_char            [\x20-\x21\x23-\x5B\x5D-\x7E\t]
 0|[1-9][0-9]*               return NUM;
 (0|[1-9][0-9]*)b            return NUM_B;
 
-/* start added 3 - why is the regex different? */
+    /* start added 3 - why is the regex different? */
 \"({str_char}|{escape})*\"  return STRING;
 
-/* what is this? */
+    /* what is this? */
 \"                          output::errorLex(yylineno);
 {whitespace}+               {}
 .                           output::errorLex(yylineno);
-/* end added 3 */
+    /* end added 3 */
 
 %%
