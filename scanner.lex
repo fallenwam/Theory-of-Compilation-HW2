@@ -9,7 +9,7 @@
 
 whitespace          [\t\n\r ]
 
-escape              \\([\\\"nrt0]|x(09|0[aA]|0[dD]|[2-6][0-9a-fA-F]|7[0-9a-eA-E]))
+escape              \\([\\\"nrt])
 str_char            [\x20-\x21\x23-\x5B\x5D-\x7E\t]
 
 %%
@@ -64,9 +64,7 @@ str_char            [\x20-\x21\x23-\x5B\x5D-\x7E\t]
 (0|[1-9][0-9]*)b            return NUM_B;
 
     /* start added 3 - why is the regex different? */
-\"({str_char}|{escape})*\"  return STRING;
-
-    /* what is this? */
+\"({str_char}|{escape})+\"  return STRING;
 \"                          output::errorLex(yylineno);
 {whitespace}+               {}
 .                           output::errorLex(yylineno);
