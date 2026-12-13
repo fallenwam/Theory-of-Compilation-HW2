@@ -1,0 +1,12 @@
+// casts, strings, comments
+void main() {
+    int x = (int) b;            // comment after a statement
+    byte y = (byte) 300;
+    int z = (int) b + 1;
+    int w = (int) (b + 1);
+    bool q = not (bool) x;
+    // a whole-line comment: if while ( { ;
+    print("hello world");
+    print("tab\tnewline\nquote\"backslash\\");
+    print("// this is not a comment");
+}

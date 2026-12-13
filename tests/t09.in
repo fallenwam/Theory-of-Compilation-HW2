@@ -1,0 +1,6 @@
+// syntax error: missing semicolon
+void main() {
+    int x = 5;
+    int y = x + 1
+    return;
+}

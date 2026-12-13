@@ -1,0 +1,4 @@
+void main() {
+    print("\x7E");
+    print("\x7F");
+}

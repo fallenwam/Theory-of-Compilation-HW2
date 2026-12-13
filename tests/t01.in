@@ -1,0 +1,10 @@
+// variable declarations of every type, literals, return
+int main() {
+    int x;
+    int y = 5;
+    byte b = 7b;
+    bool flag = true;
+    bool other = false;
+    x = y;
+    return x;
+}

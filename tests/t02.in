@@ -1,0 +1,19 @@
+// several functions, formals, calls
+void hello() {
+    print("hello");
+}
+
+int add(int a, int b) {
+    return a + b;
+}
+
+bool check(int a, byte b, bool c) {
+    return c;
+}
+
+void main() {
+    hello();
+    printi(add(1, 2));
+    int r = add(3, add(4, 5));
+    bool ok = check(r, 1b, true);
+}

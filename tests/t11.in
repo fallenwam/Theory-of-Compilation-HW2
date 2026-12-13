@@ -1,0 +1,10 @@
+void main() {
+    int r1 = a * not b;
+    int r2 = a / (int) b;
+    bool r3 = not not flag;
+    int r4 = (int) (byte) x;
+    bool r5 = a < b > c;
+    bool r6 = a == b < c != d;
+    bool r7 = a or b or c;
+    bool r8 = a and b and c;
+}

@@ -1,0 +1,19 @@
+void main() {
+    if (a)
+        if (b)
+            if (c)
+                x = 1;
+            else
+                x = 2;
+        else
+            x = 3;
+
+    if (a)
+        while (b)
+            if (c)
+                x = 1;
+            else
+                x = 2;
+
+    return;
+}

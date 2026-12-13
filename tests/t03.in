@@ -1,0 +1,10 @@
+// arithmetic: precedence and associativity
+void main() {
+    int a = 1 + 2 * 3;
+    int b = 1 * 2 + 3;
+    int c = 10 - 4 - 3;
+    int d = 20 / 5 / 2;
+    int e = (1 + 2) * 3;
+    int f = 1 + 2 - 3 * 4 / 5;
+    int g = 2 * (3 + 4) * 5;
+}

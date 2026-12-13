@@ -1,0 +1,11 @@
+// boolean expressions: and, or, not, relational and equality operators
+void main() {
+    bool a = x < y;
+    bool b = x >= 1 and y <= 2;
+    bool c = p or q and r;
+    bool d = not p and q;
+    bool e = not (p or q);
+    bool f = x + 1 > y * 2;
+    bool g = x == y or x != z;
+    bool h = x < y == true;
+}

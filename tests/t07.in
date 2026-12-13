@@ -1,0 +1,11 @@
+// arrays: declaration, assignment, access
+void main() {
+    int arr[10];
+    byte small[3b];
+    bool flags[n + 1];
+    arr[0] = 5;
+    arr[i + 1] = arr[i] * 2;
+    int x = arr[arr[0]];
+    printi(arr[9]);
+    flags[2] = arr[1] < arr[2];
+}
